@@ -2,23 +2,13 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+Run `npm ci` and `npm run dev`, then open [Task Helper](http://localhost:3000).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The workspace uses one account. Configure `TASK_HELPER_EMAIL`, `TASK_HELPER_PASSWORD_HASH` (a hex salt and a 64-byte scrypt hash in the form `salt:hash`), and `TASK_HELPER_SESSION_SECRET` (at least 32 characters) in the server environment. Keep these values in an untracked `.env` file for local development.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `MONGODB_URI` to the MongoDB connection string, or use the existing `DATABASE_URL`. Include the database name in the URI when targeting a specific database. While signed in, open `/api/health` to ping the configured MongoDB server.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Draft fields autosave in the current browser. Use **Save to MongoDB** to create or update the database copy. Browser drafts remain available on that browser after signing out and back in.
 
 ## Learn More
 
@@ -34,3 +24,4 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# task-helper
